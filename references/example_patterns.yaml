@@ -1,0 +1,27 @@
+# ==============================================================================
+# REFERENCES (ТОЛЬКО ЧТЕНИЕ) — Эталонные паттерны Home Assistant (2024.10+)
+# ==============================================================================
+
+# Пример отказоустойчивой автоматизации с восстановлением после рестарта HA
+automation:
+  - id: ref_resilient_timer_control
+    alias: "REF: Отказоустойчивое управление по таймеру"
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.ref_enable
+        to: "on"
+      - trigger: homeassistant
+        event: start
+      - trigger: event
+        event_type: automation_reloaded
+    conditions:
+      - condition: state
+        entity_id: input_boolean.ref_enable
+        state: "on"
+      - condition: template
+        value_template: "{{ states('switch.ref_relay') not in ['unknown', 'unavailable', 'none'] }}"
+    actions:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.ref_relay
