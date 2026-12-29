@@ -1,0 +1,20 @@
+# ==============================================================================
+# COMPILED CONFIGURATION (packages/compiled_configuration.yaml)
+# Итоговый файл пакета для загрузки в /config/packages/ на сервере Home Assistant
+# ==============================================================================
+
+# input_boolean:
+
+# input_number:
+
+# input_select:
+
+# timer:
+
+# counter:
+
+# template:
+
+# script:
+
+# automation:
