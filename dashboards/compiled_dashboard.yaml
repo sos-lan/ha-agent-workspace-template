@@ -1,0 +1,32 @@
+# ==============================================================================
+# COMPILED DASHBOARD (dashboards/compiled_dashboard.yaml)
+# Итоговый файл дашборда Lovelace UI для загрузки на сервер Home Assistant
+# ==============================================================================
+
+title: Тестовый стенд
+views:
+  - title: Управление
+    path: control
+    icon: mdi:home-automation
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Управление и настройки
+            heading_style: title
+            icon: mdi:tune
+          - type: entities
+            state_color: true
+            entities: []
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Телеметрия и статус
+            heading_style: title
+            icon: mdi:chart-line
+          - type: entities
+            state_color: true
+            entities: []
